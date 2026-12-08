@@ -1,16 +1,5 @@
 //  YaMemoPad — ContentView.swift (v1 雛形)
 //  ============================================================
-//  使い方（Xcode のインストールが終わったら）
-//  1. Xcode で SwiftUI の新規プロジェクトを作る
-//     （Product Name: YaMemoPad、Interface: SwiftUI、Language: Swift）
-//  2. このファイルの中身で、自動生成された ContentView.swift を
-//     まるごと置き換える（ファイル名は ContentView.swift のまま）
-//  3. プロジェクトの Info に次を追加する：
-//     Privacy - Photo Library Additions Usage Description
-//     （NSPhotoLibraryAddUsageDescription）
-//     値の例：「メモの画像を写真アプリに保存します」
-//     ※ これがないと「保存」ボタンで写真への保存が許可されない
-//  4. Run（⌘R）。Simulator でも実機でも動く
 //
 //  v1 仕様（2026-12-08 確定）
 //  ・全面キャンバス、下部に「消去」「保存」の2ボタンだけ
@@ -20,9 +9,6 @@
 //  ・見た目はダイソーの液晶：薄いグレーがかった地に濃いモノクロの線
 //  ・ロック機能は v1 に入れない（後で追加候補）
 //
-//  注意：このファイルは Xcode がまだ無い環境で書いたため、
-//  このままではコンパイル確認はしていない。Xcode でビルドして
-//  エラーが出たら、そのまま貼って知らせてほしい。
 
 import SwiftUI
 import PencilKit
