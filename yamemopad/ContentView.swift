@@ -95,7 +95,7 @@ struct ContentView: View {
                 // 下部のボタンは2つだけ
                 // 下部のボタン：CLEAR は中央、SAVE は右端。小さめに
                 ZStack {
-                    Button("CLEAR") {
+                    Button("clear") {
                         store.canvasView.drawing = PKDrawing()
                     }
                     .padding(.vertical, 8)
@@ -106,7 +106,7 @@ struct ContentView: View {
 
                     HStack {
                         Spacer()
-                        Button("SAVE") {
+                        Button("save") {
                             saveDrawing()
                         }
                         .padding(.vertical, 8)
@@ -118,7 +118,7 @@ struct ContentView: View {
                 }
                 .font(.body)
                 .padding(.horizontal, 16)
-                .padding(.vertical, 10)
+                .padding(.vertical, 2)
                 .background(Color(lcdBackground))
             }
         }
