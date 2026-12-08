@@ -4,7 +4,7 @@
 
 A minimal handwriting memo pad: a full-screen canvas, a pen whose line width follows pressure, and just two small buttons — **CLEAR** in the center and **SAVE** on the right. The look is a black background with bright fluorescent-green ink, like an old phosphor terminal.
 
-![YaMemoPad v1](docs/screenshot-v1.png)
+![YaMemoPad v1](docs/my1stapp.png)
 
 ## Features
 
