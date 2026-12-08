@@ -5,15 +5,18 @@
 
 ## 現在の状態（2026年12月8日 確認済み）
 
-- Xcode： installed 済み
-- Swift： 動作確認済み（`swift --version` → Apple Swift version 6.4、Target: arm64-apple-macosx26.0）
-- 課題： `xcode-select` の向き先が Command Line Tools になっているため、`xcodebuild -version` が次のエラーになる
+- Xcode： **未インストール**（`mdfind -name 'Xcode.app'` で見つからず。入っているのは Command Line Tools のみ）
+- Swift： Command Line Tools のものが動作（`swift --version` → Apple Swift version 6.4、Target: arm64-apple-macosx26.0）
+- 課題： `xcode-select` の向き先が Command Line Tools になっているため、`xcodebuild -version` が次のエラーになる。Xcode を入れて向き先を切り替えるまではこのまま
 
 ```
 xcode-select: error: tool 'xcodebuild' requires Xcode, but active developer directory '/Library/Developer/CommandLineTools' is a command line tools instance
 ```
 
-つまり、残作業は「向き先の切り替え」から先だけです。
+## 手順0： Xcode をインストールする
+
+1. App Store で「Xcode」を検索してインストールする（ダウンロードが数GBあり、時間がかかる。2TB SSD なので容量は問題ない）
+2. インストール後、Xcode を一度起動し、追加コンポーネントのインストールを済ませる
 
 ## 手順1： 開発ツールの向き先を Xcode に切り替える
 
