@@ -90,7 +90,8 @@ final class ImageSaver: NSObject {
 
 struct ContentView: View {
     @StateObject private var store = DrawingStore()
-    @State private var imageSaver = ImageSaver()  // @State に置く：View が作り直されても同じものを保つ
+    @State private var showSaveError = false
+    private let imageSaver = ImageSaver()  // @State に置く：View が作り直されても同じものを保つ
 
     @State private var showSaveResult = false
     @State private var saveSucceeded = false
@@ -106,26 +107,28 @@ struct ContentView: View {
                 PencilCanvas(canvasView: store.canvasView)
 
                 // 下部のボタンは2つだけ
-                HStack(spacing: 16) {
+                // 下部のボタン：CLEAR は中央、SAVE は右端。小さめに
+                ZStack {
                     Button("CLEAR") {
                         store.canvasView.drawing = PKDrawing()
                     }
-                    .frame(maxWidth: .infinity)
                     .padding(.vertical, 8)
                     .padding(.horizontal, 22)
                     .background(Color.green)
                     .foregroundStyle(Color.black)
                     .clipShape(RoundedRectangle(cornerRadius: 8))
 
-                    Button("保存") {
-                        saveDrawing()
+                    HStack {
+                        Spacer()
+                        Button("SAVE") {
+                            saveDrawing()
+                        }
+                        .padding(.vertical, 8)
+                        .padding(.horizontal, 22)
+                        .background(Color.green)
+                        .foregroundStyle(Color.black)
+                        .clipShape(RoundedRectangle(cornerRadius: 8))
                     }
-                    .frame(maxWidth: .infinity)
-                    .padding(.vertical, 8)
-                    .padding(.horizontal, 22)
-                    .background(Color.green)
-                    .foregroundStyle(Color.black)
-                    .clipShape(RoundedRectangle(cornerRadius: 8))
                 }
                 .font(.body)
                 .padding(.horizontal, 16)
@@ -133,14 +136,13 @@ struct ContentView: View {
                 .background(Color(lcdBackground))
             }
         }
-        .alert(
-            saveSucceeded ? "保存しました" : "保存できませんでした",
-            isPresented: $showSaveResult
-        ) {
+        
+        .alert("保存できませんでした", isPresented: $showSaveError) {
             Button("OK", role: .cancel) {}
         } message: {
-            Text(saveSucceeded ? "写真アプリに保存しました。" : "写真へのアクセスが許可されているか確認してください。")
+            Text("写真へのアクセスが許可されているか確認してください。")
         }
+        
     }
 
     // 描いた線を、地色ごと1枚の画像にして写真アプリへ保存する
@@ -162,13 +164,15 @@ struct ContentView: View {
             context.fill(CGRect(origin: .zero, size: bounds.size))
             drawingImage.draw(in: bounds)
         }
-
+        
         imageSaver.onDone = { succeeded in
             DispatchQueue.main.async {
-                saveSucceeded = succeeded
-                showSaveResult = true
+                if !succeeded {
+                    showSaveError = true
+                }
             }
         }
+        
         imageSaver.writeToPhotoAlbum(image: finalImage)
     }
 }
